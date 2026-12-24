@@ -39,7 +39,11 @@ public class AccountController {
 	public ResponseEntity<AccountDto> get(@PathVariable Long id){
 		// api/accounts/{id}
 		// Get accounts by id
-		return ResponseEntity.ok(accountService.getById(id));
+		AccountDto accountDto = accountService.getById(id);
+		if ( accountDto == null ) {
+			return ResponseEntity.notFound().build();
+		}
+		return ResponseEntity.ok(accountDto);
 	}
 
 	@PostMapping
@@ -55,20 +59,33 @@ public class AccountController {
 		// api/accounts/{id}
 		// Update accounts
 		accountDto.setId(id);
-		return ResponseEntity.ok(accountService.update(accountDto));
+		AccountDto updateAccountDto = accountService.update(accountDto);
+		if ( updateAccountDto == null ) {
+			return ResponseEntity.notFound().build();
+		}
+
+		return ResponseEntity.ok(updateAccountDto);
 	}
 
 	@PatchMapping("/{id}")
 	public ResponseEntity<AccountDto> partialUpdate(@PathVariable Long id, @RequestBody PartialAccountDto partialAccountDto){
 		// api/accounts/{id}
 		// Partial update accounts
-		return ResponseEntity.ok(accountService.partialUpdate(id, partialAccountDto));
+		AccountDto accountDto =accountService.partialUpdate(id, partialAccountDto);
+		if ( accountDto==null ) {
+			return ResponseEntity.notFound().build();
+		}
+		return ResponseEntity.ok(accountDto);
 	}
 
 	@DeleteMapping("/{id}")
 	public ResponseEntity<Void> delete(@PathVariable Long id){
 		// api/accounts/{id}
 		// Delete accounts
+		AccountDto accountDto = accountService.getById(id);
+		if ( accountDto == null ) {
+			return ResponseEntity.notFound().build();
+		}
 		accountService.deleteById(id);
 		return ResponseEntity.noContent().build();
 	}

@@ -131,6 +131,18 @@ public class AccountControllerTest {
 
     Long id = 1L;
 
+    AccountDto accountDto = new AccountDto(
+      id,
+      "123456",
+      "savings",
+      200.0,
+      true,
+      1L
+      );
+
+
+    when(accountService.getById(id)).thenReturn(accountDto);
+
     doNothing().when(accountService).deleteById(id);
 
     ResponseEntity<Void> response = accountController.delete(id);

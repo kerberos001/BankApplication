@@ -44,6 +44,11 @@ public class TransactionController {
 		// api/transactions/{id}
 		// Get transactions by id
 		TransactionDto transactionDto = transactionService.getById(id);
+
+		if (transactionDto == null) {
+			return ResponseEntity.notFound().build();
+		}
+
 		return ResponseEntity.ok(transactionDto);
 	}
 

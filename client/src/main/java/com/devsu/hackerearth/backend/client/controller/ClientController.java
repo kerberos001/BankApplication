@@ -40,8 +40,13 @@ public class ClientController {
 	public ResponseEntity<ClientDto> get(@PathVariable Long id){
 		// api/clients/{id}
 		// Get clients by id
+		ClientDto clientDto = clientService.getById(id);
 
-		return ResponseEntity.ok(clientService.getById(id));
+		if (clientDto == null) {
+				return ResponseEntity.notFound().build();
+		}
+
+		return ResponseEntity.ok(clientDto);
 	}
 
 	@PostMapping
@@ -60,6 +65,7 @@ public class ClientController {
 		// Update client
 		clientDto.setId(id);
 		ClientDto updaClientDto = clientService.update(clientDto);
+		
 		return ResponseEntity.ok(updaClientDto);
 	}
 
@@ -67,8 +73,11 @@ public class ClientController {
 	public ResponseEntity<ClientDto> partialUpdate(@PathVariable Long id, @RequestBody PartialClientDto partialClientDto){
 		// api/accounts/{id}
 		// Partial update accounts
-
 		ClientDto updaClientDto = clientService.partialUpdate(id, partialClientDto);
+		if ( updaClientDto == null) {
+				return ResponseEntity.notFound().build();
+		}
+
 		return ResponseEntity.ok(updaClientDto);
 	}
 
