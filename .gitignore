@@ -1,0 +1,17 @@
+
+target/
+*.class
+.classpath
+.factorypath
+.project
+.settings/
+.idea/
+.vscode/
+*.iml
+*.log
+xunitreport.xml
+__pycache__/
+*.pyc
+.env
+.env.local
+*.zip

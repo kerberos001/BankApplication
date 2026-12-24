@@ -1,0 +1,332 @@
+{
+    "info": {
+        "name": "BankApplication",
+        "description": "Bank microservices Rest api",
+        "shema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "clientUrl",
+            "value": "http://localhost:8001"
+        },
+        {
+            "key": "accountUrl",
+            "value": "http://localhost:8000"
+        },
+        {
+            "key": "clientId",
+            "value": "4"
+        },
+        {
+            "key": "accountId",
+            "value": "1"
+        },
+        {
+            "key": "transactionId",
+            "value": "1"
+        },
+        {
+            "key": "startDate",
+            "value": "2026-12-23"
+        },
+        {
+            "key": "endDate",
+            "value": "2026-12-23"
+        }
+    ],
+    "item": [
+        {
+            "name": "Client",
+            "item": [
+                {
+                    "name": "Get all",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": "{{clientUrl}}/api/clients"
+                    }
+                },
+                {
+                    "name": "Get by ID",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": "{{clientUrl}}/api/clients/{{+ id_key  +}}"
+                    }
+                },
+                {
+                    "name": "Create",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{clientUrl}}/api/clients",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"dni\": \"1712345678\",\n    \"name\": \"Jose Lema\",\n    \"password\": \"1234\",\n    \"gender\": \"Male\",\n    \"age\": 35,\n    \"address\": \"Quito\",\n    \"phone\": \"0991234567\",\n    \"active\": true\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Update",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{clientUrl}}/api/clients/{{+ id_key  +}}",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"dni\": \"1712345678\",\n    \"name\": \"Jose Lema\",\n    \"password\": \"1234\",\n    \"gender\": \"Male\",\n    \"age\": 35,\n    \"address\": \"Quito\",\n    \"phone\": \"0991234567\",\n    \"active\": true\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Partial update",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{clientUrl}}/api/clients/{{+ id_key  +}}",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"active\": false\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Delete",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [],
+                        "url": "{{clientUrl}}/api/clients/{{+ id_key  +}}"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Account",
+            "item": [
+                {
+                    "name": "Get all",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": "{{accountUrl}}/api/accounts"
+                    }
+                },
+                {
+                    "name": "Get by ID",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": "{{accountUrl}}/api/accounts/{{+ id_key  +}}"
+                    }
+                },
+                {
+                    "name": "Create",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{accountUrl}}/api/accounts",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"number\": \"478760\",\n    \"type\": \"savings\",\n    \"initialAmount\": 2000.0,\n    \"active\": true,\n    \"clientId\": \"{{cleintId}}\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Update",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{accountUrl}}/api/accounts/{{+ id_key  +}}",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"number\": \"478760\",\n    \"type\": \"savings\",\n    \"initialAmount\": 2000.0,\n    \"active\": true,\n    \"clientId\": \"{{cleintId}}\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Partial update",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{accountUrl}}/api/accounts/{{+ id_key  +}}",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"active\": false\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Delete",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [],
+                        "url": "{{accountUrl}}/api/accounts/{{+ id_key  +}}"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Transaction",
+            "item": [
+                {
+                    "name": "Get all",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": "{{accountUrl}}/api/transactions"
+                    }
+                },
+                {
+                    "name": "Get by ID",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": "{{accountUrl}}/api/transactions/{{+ id_key  +}}"
+                    }
+                },
+                {
+                    "name": "Create",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{accountUrl}}/api/transactions",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"date\": \"{{startDate}}\",\n    \"type\": \"withdrawal\",\n    \"amount\": -575.0,\n    \"accountId\": \"{{accountId}}\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Update",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{accountUrl}}/api/transactions/{{+ id_key  +}}",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"date\": \"{{startDate}}\",\n    \"type\": \"withdrawal\",\n    \"amount\": -575.0,\n    \"accountId\": \"{{accountId}}\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Partial update",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "{{accountUrl}}/api/transactions/{{+ id_key  +}}",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"amount\": -200.0\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Delete",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [],
+                        "url": "{{accountUrl}}/api/transactions/{{+ id_key  +}}"
+                    }
+                },
+                {
+                    "name": "Bank statement report",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": "{{accountUrl}}/api/transactions/clients/{{clientId}}/report?dateTransactionStart={{startDate}}&dateTransactionEnd={{endDate}}"
+                    }
+                }
+            ]
+        }
+    ]
+}
